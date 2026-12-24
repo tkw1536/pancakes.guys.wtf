@@ -10,7 +10,7 @@ export default function MyApp({ Component, pageProps }) {
         <small>
           <a href="https://github.com/tkw1536/pancakes.guys.wtf" target="_blank" rel="noopener noreferer">Open-Source</a> Website created by <i><a href="https://tkw01536.de" target="_blank" rel="noopener noreferer">Tom Wiesing</a></i>.
           Thanks to <i>Katja Bercic</i>, <i>Sid Shukla</i> and <i>Leo Kuboschek</i> for contributing to the recipe.
-          <ClientSideScript src='https://inform.everyone.wtf/legal.min.js' data-site-id={process.env.NEXT_ENV_PUBLIC_TRACKING_ID} />
+          <ClientSideScript src='https://inform.everyone.wtf/legal.min.js' />
         </small>
       </footer>
     </div>
@@ -40,6 +40,6 @@ class ClientSideScript extends React.Component<ScriptBasedContentProps> {
     // See https://github.com/facebook/react/issues/10923#issuecomment-338715787
     // We are setting the content via dangerouslySetInnerHTML to prevent client-side overrides!
     const __html = ClientSideScript.asHTML(this.props);
-    return <p dangerouslySetInnerHTML={{__html}}></p>
+    return <p dangerouslySetInnerHTML={{ __html }}></p>
   }
 }
